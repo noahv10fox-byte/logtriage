@@ -30,7 +30,8 @@ def normalize_timestamp(value: Any) -> str | None:
     if not match:
         return text
     base = match.group(1).replace(" ", "T")
-    fraction = (match.group(2) or "")[:6]
+    raw_fraction = match.group(2)
+    fraction = raw_fraction.ljust(6, "0")[:6] if raw_fraction else ""
     suffix = match.group(3) or "+00:00"
     if suffix == "Z":
         suffix = "+00:00"
